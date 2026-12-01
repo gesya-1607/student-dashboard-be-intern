@@ -4,7 +4,7 @@
 
 Student Dashboard API merupakan API backend yang dirancang untuk mengelola data siswa dan informasi dashboard. Proyek ini menggunakan Node-RED untuk membangun API dan Directus sebagai sistem manajemen data yang terhubung dengan PostgreSQL.
 
-API ini menyediakan endpoint untuk mengambil statistik dashboard, mengelola data siswa, serta mengelola pengaturan dashboard.
+API ini menyediakan endpoint untuk melakukan autentikasi administrator, mengambil statistik dashboard, mengelola data siswa, serta mengelola pengaturan dashboard.
 
 ## Tujuan
 
@@ -13,19 +13,21 @@ API ini menyediakan endpoint untuk mengambil statistik dashboard, mengelola data
 - Mendukung operasi CRUD pada data siswa.
 - Mengelola pengaturan dashboard.
 - Mengintegrasikan Node-RED dengan Directus dan PostgreSQL.
+- Menyediakan autentikasi administrator melalui Directus.
 
 ## Teknologi yang Digunakan
 
-| Teknologi | Deskripsi |
-|---|---|
-| Node-RED | Pengembangan API backend |
-| Directus | Sistem manajemen data |
-| PostgreSQL | Database |
-| Postman | Pengujian API |
-| HTTP | Komunikasi API |
+| **Teknologi** | **Deskripsi**            |
+| ------------- | ------------------------ |
+| Node-RED      | Pengembangan API backend |
+| Directus      | Sistem manajemen data dan autentikasi |
+| PostgreSQL    | Database                 |
+| Postman       | Pengujian API            |
+| HTTP          | Komunikasi API           |
 
 ## Fitur
 
+- Login Administrator
 - Dashboard Overview
 - Mendapatkan Semua Data Siswa
 - Menambahkan Data Siswa
@@ -42,40 +44,41 @@ Base URL:
 http://localhost:1880/gesya/dashboard
 ```
 
-| Method | Endpoint | Deskripsi |
-|---|---|---|
-| GET | `/overview` | Mendapatkan ringkasan dashboard |
-| GET | `/students` | Mendapatkan semua data siswa |
-| POST | `/students` | Menambahkan data siswa baru |
-| PATCH | `/students/:id` | Memperbarui data siswa |
-| DELETE | `/students/:id` | Menghapus data siswa |
-| GET | `/settings` | Mendapatkan pengaturan dashboard |
-| PATCH | `/settings` | Memperbarui pengaturan dashboard |
+| **Method** | **Endpoint**    | **Deskripsi**                    |
+| ---------- | --------------- | -------------------------------- |
+| POST       | `/login`        | Melakukan autentikasi administrator |
+| GET        | `/overview`     | Mendapatkan ringkasan dashboard  |
+| GET        | `/students`     | Mendapatkan semua data siswa     |
+| POST       | `/students`     | Menambahkan data siswa baru      |
+| PATCH      | `/students/:id` | Memperbarui data siswa           |
+| DELETE     | `/students/:id` | Menghapus data siswa             |
+| GET        | `/settings`     | Mendapatkan pengaturan dashboard |
+| PATCH      | `/settings`     | Memperbarui pengaturan dashboard |
 
 ## Data Siswa
 
 Data siswa memiliki beberapa field berikut:
 
-| Field | Deskripsi |
-|---|---|
-| id | ID siswa |
-| nis | Nomor Induk Siswa |
-| name | Nama siswa |
-| class | Kelas siswa |
-| gender | Jenis kelamin siswa |
-| status | Status siswa |
+| **Field** | **Deskripsi**       |
+| --------- | ------------------- |
+| id        | ID siswa            |
+| nis       | Nomor Induk Siswa   |
+| name      | Nama siswa          |
+| class     | Kelas siswa         |
+| gender    | Jenis kelamin siswa |
+| status    | Status siswa        |
 
 ## Data Pengaturan
 
 Pengaturan dashboard memiliki beberapa field berikut:
 
-| Field | Deskripsi |
-|---|---|
-| school_name | Nama sekolah |
-| admin_name | Nama administrator |
-| email | Email administrator |
-| academic_year | Tahun ajaran |
-| semester | Semester akademik |
+| **Field**     | **Deskripsi**       |
+| ------------- | ------------------- |
+| school_name   | Nama sekolah        |
+| admin_name    | Nama administrator  |
+| email         | Email administrator |
+| academic_year | Tahun ajaran        |
+| semester      | Semester akademik   |
 
 ## Alur Sistem
 
@@ -97,19 +100,22 @@ Client / Postman
 
 Node-RED menerima permintaan API dari client, memproses data, dan berkomunikasi dengan Directus. Directus mengelola data yang tersimpan di PostgreSQL.
 
+Pada proses login, Node-RED meneruskan permintaan autentikasi ke Directus dan mengembalikan hasil autentikasi kepada client.
+
 ## Pengujian API
 
 Semua endpoint API telah diuji menggunakan Postman.
 
-| Endpoint | Method | Status |
-|---|---|---|
-| Dashboard Overview | GET | Berhasil |
-| Get Students | GET | Berhasil |
-| Create Student | POST | Berhasil |
-| Update Student | PATCH | Berhasil |
-| Delete Student | DELETE | Berhasil |
-| Get Settings | GET | Berhasil |
-| Update Settings | PATCH | Berhasil |
+| **Endpoint**       | **Method** | **Status** |
+| ------------------ | ---------- | ---------- |
+| Login Admin        | POST       | Berhasil   |
+| Dashboard Overview | GET        | Berhasil   |
+| Get Students       | GET        | Berhasil   |
+| Create Student     | POST       | Berhasil   |
+| Update Student     | PATCH      | Berhasil   |
+| Delete Student     | DELETE     | Berhasil   |
+| Get Settings       | GET        | Berhasil   |
+| Update Settings    | PATCH      | Berhasil   |
 
 ## Instalasi dan Konfigurasi
 
@@ -150,7 +156,7 @@ DIRECTUS_TOKEN=your_directus_token
 
 ### 4. Import Flow Node-RED
 
-Import file JSON flow Node-RED ke dalam Node-RED.
+Import konfigurasi flow Node-RED ke dalam Node-RED.
 
 Deploy flow setelah proses import selesai.
 
