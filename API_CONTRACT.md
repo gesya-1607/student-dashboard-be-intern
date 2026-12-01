@@ -4,9 +4,7 @@ Dokumentasi API ini menjelaskan endpoint, request, dan response yang tersedia pa
 
 ## Base URL
 
-```text
-http://localhost:1880/gesya/dashboard
-```
+`http://localhost:1880/gesya/dashboard`
 
 ## 1. Login Admin
 
@@ -58,7 +56,7 @@ Melakukan autentikasi administrator menggunakan email dan password melalui Direc
 
 **Deskripsi**
 
-Mengambil ringkasan statistik data siswa yang ditampilkan pada dashboard.
+Mengambil ringkasan informasi dashboard yang meliputi sapaan administrator, informasi sekolah, statistik siswa, 5 siswa teratas, dan daftar siswa tidak aktif.
 
 **Response**
 
@@ -66,12 +64,92 @@ Mengambil ringkasan statistik data siswa yang ditampilkan pada dashboard.
 {
   "success": true,
   "data": {
-    "total_students": 6,
-    "active_students": 5,
-    "inactive_students": 1
+    "greeting": {
+      "admin_name": "Gesya Putri",
+      "school_name": "SMK Telkom Malang",
+      "academic_year": "2026/2027",
+      "semester": "ganjil"
+    },
+    "stats": {
+      "total_students": 7,
+      "female_students": 4,
+      "male_students": 3,
+      "total_classes": 4
+    },
+    "top_students": [
+      {
+        "id": 1,
+        "nis": "2022001",
+        "name": "Andi Pratama",
+        "class": "XII RPL 1",
+        "gender": "male",
+        "status": "active"
+      },
+      {
+        "id": 2,
+        "nis": "2022002",
+        "name": "Siti Aulia",
+        "class": "XII RPL 1",
+        "gender": "female",
+        "status": "active"
+      },
+      {
+        "id": 3,
+        "nis": "2022005",
+        "name": "Rizky Pratama",
+        "class": "XI RPL 2",
+        "gender": "male",
+        "status": "inactive"
+      },
+      {
+        "id": 4,
+        "nis": "24251018",
+        "name": "Putri padang",
+        "class": "XII RPL 1",
+        "gender": "female",
+        "status": "active"
+      },
+      {
+        "id": 5,
+        "nis": "24251019",
+        "name": "apriia putri",
+        "class": "XII RPL 1",
+        "gender": "female",
+        "status": "active"
+      }
+    ],
+    "inactive_students": [
+      {
+        "id": 3,
+        "nis": "2022005",
+        "name": "Rizky Pratama",
+        "class": "XI RPL 2",
+        "gender": "male",
+        "status": "inactive"
+      }
+    ]
   }
 }
 ```
+
+**Field Response**
+
+| Field | Tipe Data | Deskripsi |
+|---|---|---|
+| success | Boolean | Status keberhasilan request |
+| data | Object | Data utama dashboard |
+| greeting | Object | Informasi sapaan administrator |
+| admin_name | String | Nama administrator |
+| school_name | String | Nama sekolah |
+| academic_year | String | Tahun ajaran |
+| semester | String | Semester akademik |
+| stats | Object | Statistik siswa |
+| total_students | Number | Jumlah seluruh siswa |
+| female_students | Number | Jumlah siswa perempuan |
+| male_students | Number | Jumlah siswa laki-laki |
+| total_classes | Number | Jumlah kelas unik |
+| top_students | Array | Maksimal 5 data siswa pertama |
+| inactive_students | Array | Daftar siswa dengan status tidak aktif |
 
 ## 3. Get All Students
 
