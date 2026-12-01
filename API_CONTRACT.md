@@ -8,21 +8,59 @@ Dokumentasi API ini menjelaskan endpoint, request, dan response yang tersedia pa
 http://localhost:1880/gesya/dashboard
 ```
 
----
+## 1. Login Admin
 
-## 1. Dashboard Overview
+**Endpoint**
 
-### Endpoint
+`POST /login`
 
-```http
-GET /overview
+**Deskripsi**
+
+Melakukan autentikasi administrator menggunakan email dan password melalui Directus.
+
+**Request Body**
+
+```json
+{
+  "email": "destina.admin@gmail.com",
+  "password": "123456"
+}
 ```
 
-### Deskripsi
+**Response Berhasil**
+
+```json
+{
+  "success": true,
+  "message": "Login berhasil",
+  "data": {
+    "access_token": "ACCESS_TOKEN",
+    "expires": 900000,
+    "refresh_token": "REFRESH_TOKEN"
+  }
+}
+```
+
+**Response Gagal**
+
+```json
+{
+  "success": false,
+  "message": "Email atau password salah"
+}
+```
+
+## 2. Dashboard Overview
+
+**Endpoint**
+
+`GET /overview`
+
+**Deskripsi**
 
 Mengambil ringkasan statistik data siswa yang ditampilkan pada dashboard.
 
-### Response
+**Response**
 
 ```json
 {
@@ -35,21 +73,17 @@ Mengambil ringkasan statistik data siswa yang ditampilkan pada dashboard.
 }
 ```
 
----
+## 3. Get All Students
 
-## 2. Get All Students
+**Endpoint**
 
-### Endpoint
+`GET /students`
 
-```http
-GET /students
-```
-
-### Deskripsi
+**Deskripsi**
 
 Mengambil seluruh data siswa yang tersimpan dalam sistem.
 
-### Response
+**Response**
 
 ```json
 {
@@ -70,7 +104,7 @@ Mengambil seluruh data siswa yang tersimpan dalam sistem.
 }
 ```
 
-### Field Response
+**Field Response**
 
 | Field | Tipe Data | Deskripsi |
 |---|---|---|
@@ -86,21 +120,17 @@ Mengambil seluruh data siswa yang tersimpan dalam sistem.
 | gender | String | Jenis kelamin |
 | status | String | Status siswa |
 
----
+## 4. Create Student
 
-## 3. Create Student
+**Endpoint**
 
-### Endpoint
+`POST /students`
 
-```http
-POST /students
-```
-
-### Deskripsi
+**Deskripsi**
 
 Menambahkan data siswa baru ke dalam sistem.
 
-### Request Body
+**Request Body**
 
 ```json
 {
@@ -112,7 +142,7 @@ Menambahkan data siswa baru ke dalam sistem.
 }
 ```
 
-### Response
+**Response**
 
 ```json
 {
@@ -129,21 +159,17 @@ Menambahkan data siswa baru ke dalam sistem.
 }
 ```
 
----
+## 5. Update Student
 
-## 4. Update Student
+**Endpoint**
 
-### Endpoint
+`PATCH /students/:id`
 
-```http
-PATCH /students/:id
-```
-
-### Deskripsi
+**Deskripsi**
 
 Memperbarui data siswa berdasarkan ID siswa.
 
-### Request Body
+**Request Body**
 
 ```json
 {
@@ -154,7 +180,7 @@ Memperbarui data siswa berdasarkan ID siswa.
 }
 ```
 
-### Response
+**Response**
 
 ```json
 {
@@ -171,21 +197,17 @@ Memperbarui data siswa berdasarkan ID siswa.
 }
 ```
 
----
+## 6. Delete Student
 
-## 5. Delete Student
+**Endpoint**
 
-### Endpoint
+`DELETE /students/:id`
 
-```http
-DELETE /students/:id
-```
-
-### Deskripsi
+**Deskripsi**
 
 Menghapus data siswa berdasarkan ID siswa.
 
-### Response
+**Response**
 
 ```json
 {
@@ -194,39 +216,31 @@ Menghapus data siswa berdasarkan ID siswa.
 }
 ```
 
----
+## 7. Get Settings
 
-## 6. Get Settings
+**Endpoint**
 
-### Endpoint
+`GET /settings`
 
-```http
-GET /settings
-```
-
-### Deskripsi
+**Deskripsi**
 
 Mengambil data pengaturan dashboard.
 
-### Response
+**Response**
 
 Response endpoint ini berisi data pengaturan dashboard yang tersimpan pada Directus.
 
----
+## 8. Update Settings
 
-## 7. Update Settings
+**Endpoint**
 
-### Endpoint
+`PATCH /settings`
 
-```http
-PATCH /settings
-```
-
-### Deskripsi
+**Deskripsi**
 
 Memperbarui pengaturan dashboard, seperti nama sekolah, nama administrator, email, tahun ajaran, dan semester.
 
-### Request Body
+**Request Body**
 
 ```json
 {
@@ -238,7 +252,7 @@ Memperbarui pengaturan dashboard, seperti nama sekolah, nama administrator, emai
 }
 ```
 
-### Response
+**Response**
 
 ```json
 {
@@ -255,7 +269,7 @@ Memperbarui pengaturan dashboard, seperti nama sekolah, nama administrator, emai
 }
 ```
 
-### Field Response
+**Field Response**
 
 | Field | Tipe Data | Deskripsi |
 |---|---|---|
@@ -269,19 +283,17 @@ Memperbarui pengaturan dashboard, seperti nama sekolah, nama administrator, emai
 | academic_year | String | Tahun ajaran |
 | semester | String | Semester akademik |
 
----
-
 ## Status Response
 
 | Status | Deskripsi |
 |---|---|
-| `success: true` | Request berhasil diproses |
-| `success: false` | Request gagal diproses |
+| success: true | Request berhasil diproses |
+| success: false | Request gagal diproses |
 
 ## Catatan
 
 - API menggunakan HTTP untuk komunikasi antara client dan backend.
 - Backend API dibangun menggunakan Node-RED.
-- Directus digunakan sebagai sistem manajemen data.
+- Directus digunakan sebagai sistem manajemen data dan autentikasi.
 - PostgreSQL digunakan sebagai database.
 - API diuji menggunakan Postman.
