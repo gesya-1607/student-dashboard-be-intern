@@ -17,24 +17,35 @@ API ini menyediakan endpoint untuk melakukan autentikasi administrator, mengambi
 
 ## Teknologi yang Digunakan
 
-| **Teknologi** | **Deskripsi**            |
-| ------------- | ------------------------ |
-| Node-RED      | Pengembangan API backend |
-| Directus      | Sistem manajemen data dan autentikasi |
-| PostgreSQL    | Database                 |
-| Postman       | Pengujian API            |
-| HTTP          | Komunikasi API           |
+| **Teknologi** | **Deskripsi** |
+| ------------- | ----------------------------------- |
+| Node-RED | Pengembangan API backend |
+| Directus | Sistem manajemen data dan autentikasi |
+| PostgreSQL | Database |
+| Postman | Pengujian API |
+| HTTP | Komunikasi API |
 
 ## Fitur
 
-- Login Administrator
-- Dashboard Overview
-- Mendapatkan Semua Data Siswa
-- Menambahkan Data Siswa
-- Memperbarui Data Siswa
-- Menghapus Data Siswa
-- Mendapatkan Pengaturan Dashboard
-- Memperbarui Pengaturan Dashboard
+**Login Administrator**
+- Melakukan autentikasi administrator menggunakan email dan password melalui Directus.
+
+**Dashboard Overview**
+- Menampilkan sapaan administrator berdasarkan nama admin dan pengaturan sekolah.
+- Menampilkan informasi tahun ajaran dan semester.
+- Menampilkan empat kartu statistik: Total Siswa, Siswa Perempuan, Siswa Laki-laki, dan Total Kelas.
+- Menampilkan cuplikan 5 siswa teratas berdasarkan urutan data siswa.
+- Menampilkan daftar siswa dengan status Tidak Aktif.
+
+**Manajemen Siswa**
+- Mendapatkan Semua Data Siswa.
+- Menambahkan Data Siswa.
+- Memperbarui Data Siswa.
+- Menghapus Data Siswa.
+
+**Pengaturan Dashboard**
+- Mendapatkan Pengaturan Dashboard.
+- Memperbarui Pengaturan Dashboard.
 
 ## Endpoint API
 
@@ -44,41 +55,41 @@ Base URL:
 http://localhost:1880/gesya/dashboard
 ```
 
-| **Method** | **Endpoint**    | **Deskripsi**                    |
-| ---------- | --------------- | -------------------------------- |
-| POST       | `/login`        | Melakukan autentikasi administrator |
-| GET        | `/overview`     | Mendapatkan ringkasan dashboard  |
-| GET        | `/students`     | Mendapatkan semua data siswa     |
-| POST       | `/students`     | Menambahkan data siswa baru      |
-| PATCH      | `/students/:id` | Memperbarui data siswa           |
-| DELETE     | `/students/:id` | Menghapus data siswa             |
-| GET        | `/settings`     | Mendapatkan pengaturan dashboard |
-| PATCH      | `/settings`     | Memperbarui pengaturan dashboard |
+| **Method** | **Endpoint** | **Deskripsi** |
+| ---------- | --------------- | ----------------------------------- |
+| POST | `/login` | Melakukan autentikasi administrator |
+| GET | `/overview` | Mendapatkan ringkasan informasi dashboard |
+| GET | `/students` | Mendapatkan semua data siswa |
+| POST | `/students` | Menambahkan data siswa baru |
+| PATCH | `/students/:id` | Memperbarui data siswa |
+| DELETE | `/students/:id` | Menghapus data siswa |
+| GET | `/settings` | Mendapatkan pengaturan dashboard |
+| PATCH | `/settings` | Memperbarui pengaturan dashboard |
 
 ## Data Siswa
 
 Data siswa memiliki beberapa field berikut:
 
-| **Field** | **Deskripsi**       |
+| **Field** | **Deskripsi** |
 | --------- | ------------------- |
-| id        | ID siswa            |
-| nis       | Nomor Induk Siswa   |
-| name      | Nama siswa          |
-| class     | Kelas siswa         |
-| gender    | Jenis kelamin siswa |
-| status    | Status siswa        |
+| id | ID siswa |
+| nis | Nomor Induk Siswa |
+| name | Nama siswa |
+| class | Kelas siswa |
+| gender | Jenis kelamin siswa |
+| status | Status siswa |
 
 ## Data Pengaturan
 
 Pengaturan dashboard memiliki beberapa field berikut:
 
-| **Field**     | **Deskripsi**       |
+| **Field** | **Deskripsi** |
 | ------------- | ------------------- |
-| school_name   | Nama sekolah        |
-| admin_name    | Nama administrator  |
-| email         | Email administrator |
-| academic_year | Tahun ajaran        |
-| semester      | Semester akademik   |
+| school_name | Nama sekolah |
+| admin_name | Nama administrator |
+| email | Email administrator |
+| academic_year | Tahun ajaran |
+| semester | Semester akademik |
 
 ## Alur Sistem
 
@@ -102,20 +113,22 @@ Node-RED menerima permintaan API dari client, memproses data, dan berkomunikasi 
 
 Pada proses login, Node-RED meneruskan permintaan autentikasi ke Directus dan mengembalikan hasil autentikasi kepada client.
 
+Pada proses Dashboard Overview, Node-RED mengambil data siswa dari koleksi `students` dan informasi pengaturan dari koleksi `app_settings`. Kedua data tersebut diolah untuk menghasilkan informasi sapaan administrator, statistik siswa, 5 siswa teratas, dan daftar siswa tidak aktif.
+
 ## Pengujian API
 
-Semua endpoint API telah diuji menggunakan Postman.
+Endpoint API telah diuji menggunakan Postman.
 
-| **Endpoint**       | **Method** | **Status** |
+| **Endpoint** | **Method** | **Status** |
 | ------------------ | ---------- | ---------- |
-| Login Admin        | POST       | Berhasil   |
-| Dashboard Overview | GET        | Berhasil   |
-| Get Students       | GET        | Berhasil   |
-| Create Student     | POST       | Berhasil   |
-| Update Student     | PATCH      | Berhasil   |
-| Delete Student     | DELETE     | Berhasil   |
-| Get Settings       | GET        | Berhasil   |
-| Update Settings    | PATCH      | Berhasil   |
+| Login Admin | POST | Berhasil |
+| Dashboard Overview | GET | Berhasil |
+| Get Students | GET | Berhasil |
+| Create Student | POST | Berhasil |
+| Update Student | PATCH | Berhasil |
+| Delete Student | DELETE | Berhasil |
+| Get Settings | GET | Berhasil |
+| Update Settings | PATCH | Berhasil |
 
 ## Instalasi dan Konfigurasi
 
