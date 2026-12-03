@@ -2,9 +2,9 @@
 
 ## Deskripsi
 
-Student Dashboard API merupakan API backend yang dirancang untuk mengelola data siswa dan informasi dashboard. Proyek ini menggunakan Node-RED untuk membangun API dan Directus sebagai sistem manajemen data yang terhubung dengan PostgreSQL.
+Student Dashboard API merupakan API backend yang dirancang untuk mengelola data siswa dan informasi dashboard. Proyek ini menggunakan Node-RED untuk membangun API, Directus sebagai sistem manajemen data dan autentikasi, serta PostgreSQL sebagai database.
 
-API ini menyediakan endpoint untuk melakukan autentikasi administrator, mengambil statistik dashboard, mengelola data siswa, mengelola pengaturan dashboard, serta mengubah password administrator.
+API ini menyediakan endpoint untuk autentikasi administrator, mengambil statistik dashboard, mengelola data siswa, mengelola pengaturan dashboard, dan mengubah password administrator.
 
 ## Tujuan
 
@@ -30,27 +30,28 @@ API ini menyediakan endpoint untuk melakukan autentikasi administrator, mengambi
 
 ### 1. Login Administrator
 
-Melakukan autentikasi administrator menggunakan email dan password melalui Directus.
+Melakukan autentikasi administrator menggunakan email dan password melalui Directus. Jika login berhasil, API mengembalikan access token dan informasi masa berlaku token.
 
 ### 2. Dashboard Overview
 
 - Menampilkan sapaan administrator berdasarkan nama admin dan pengaturan sekolah.
 - Menampilkan informasi tahun ajaran dan semester.
-- Menampilkan empat kartu statistik: Total Siswa, Siswa Perempuan, Siswa Laki-laki, dan Total Kelas.
+- Menampilkan statistik siswa, meliputi total siswa, siswa perempuan, siswa laki-laki, dan total kelas.
 - Menampilkan cuplikan 5 siswa teratas berdasarkan urutan data siswa.
-- Menampilkan daftar siswa dengan status Tidak Aktif.
+- Menampilkan daftar siswa dengan status tidak aktif.
 
 ### 3. Manajemen Siswa
 
 - Mendapatkan semua data siswa.
-- Menambahkan data siswa.
+- Menambahkan data siswa baru.
 - Memperbarui data siswa.
 - Menghapus data siswa.
 
 ### 4. Pengaturan Dashboard
 
-- Mendapatkan pengaturan dashboard.
-- Memperbarui pengaturan dashboard.
+- Mendapatkan informasi pengaturan dashboard.
+- Memperbarui informasi pengaturan dashboard.
+- Mengelola informasi administrator dan identitas sekolah.
 
 ### 5. Change Password Administrator
 
@@ -63,7 +64,9 @@ Melakukan autentikasi administrator menggunakan email dan password melalui Direc
 
 **Base URL:**
 
-`http://localhost:1880/gesya/dashboard`
+```text
+http://localhost:1880/gesya/dashboard
+```
 
 | Method | Endpoint | Deskripsi |
 |---|---|---|
@@ -79,15 +82,16 @@ Melakukan autentikasi administrator menggunakan email dan password melalui Direc
 
 ### Detail Endpoint Change Password
 
-**Method:** PATCH
+**Method:** `PATCH`
 
 **Endpoint:** `/change-password`
 
 **Headers:**
 
-`Authorization: Bearer <access_token>`
-
-`Content-Type: application/json`
+```text
+Authorization: Bearer <access_token>
+Content-Type: application/json
+```
 
 **Request Body:**
 
@@ -102,7 +106,7 @@ Melakukan autentikasi administrator menggunakan email dan password melalui Direc
 **Validasi:**
 
 - Semua field password wajib diisi.
-- Password lama harus sesuai.
+- Password lama harus sesuai dengan password administrator.
 - Password baru dan konfirmasi password harus sama.
 - Permintaan harus menggunakan token autentikasi yang valid.
 
@@ -115,9 +119,11 @@ Melakukan autentikasi administrator menggunakan email dan password melalui Direc
 }
 ```
 
-## Data Siswa
+## Struktur Data
 
-Data siswa memiliki beberapa field berikut:
+### 1. Data Siswa
+
+Data siswa disimpan dalam koleksi `students`.
 
 | Field | Deskripsi |
 |---|---|
@@ -128,15 +134,21 @@ Data siswa memiliki beberapa field berikut:
 | gender | Jenis kelamin siswa |
 | status | Status siswa |
 
-## Data Pengaturan
+### 2. Data Pengaturan
 
-Pengaturan dashboard memiliki beberapa field berikut:
+Data pengaturan dashboard disimpan dalam koleksi `app_settings`.
 
 | Field | Deskripsi |
 |---|---|
 | school_name | Nama sekolah |
 | admin_name | Nama administrator |
+| nip | Nomor Induk Pegawai |
+| jabatan | Jabatan administrator |
+| telepon | Nomor telepon administrator |
+| npsn | Nomor Pokok Sekolah Nasional |
 | email | Email administrator |
+| emailSekolah | Email sekolah |
+| teleponSekolah | Nomor telepon sekolah |
 | academic_year | Tahun ajaran |
 | semester | Semester akademik |
 
@@ -160,15 +172,29 @@ Client / Postman
 
 Node-RED menerima permintaan API dari client, memproses data, dan berkomunikasi dengan Directus. Directus mengelola data yang tersimpan di PostgreSQL.
 
-Pada proses login, Node-RED meneruskan permintaan autentikasi ke Directus dan mengembalikan hasil autentikasi kepada client.
+**Alur Login**
 
-Pada proses Dashboard Overview, Node-RED mengambil data siswa dari koleksi `students` dan informasi pengaturan dari koleksi `app_settings`. Kedua data tersebut diolah untuk menghasilkan informasi sapaan administrator, statistik siswa, 5 siswa teratas, dan daftar siswa tidak aktif.
+Node-RED menerima email dan password dari client, kemudian meneruskan permintaan autentikasi ke Directus. Jika autentikasi berhasil, Directus mengembalikan token yang diteruskan kepada client.
 
-Pada proses Change Password, Node-RED memverifikasi identitas administrator dan password lama sebelum meneruskan permintaan perubahan password ke Directus.
+**Alur Dashboard Overview**
+
+Node-RED mengambil data siswa dari koleksi `students` dan informasi pengaturan dari koleksi `app_settings`. Data tersebut kemudian diolah untuk menghasilkan informasi dashboard.
+
+**Alur Manajemen Siswa**
+
+Client mengirimkan permintaan untuk mengambil, menambahkan, memperbarui, atau menghapus data siswa. Node-RED memproses permintaan tersebut dan meneruskannya ke Directus.
+
+**Alur Pengaturan Dashboard**
+
+Node-RED mengambil atau memperbarui informasi pengaturan yang tersimpan pada koleksi `app_settings`.
+
+**Alur Change Password**
+
+Node-RED mengambil identitas administrator berdasarkan token autentikasi, memverifikasi password lama melalui Directus, kemudian meneruskan permintaan perubahan password menggunakan kredensial server yang telah dikonfigurasi.
 
 ## Pengujian API
 
-Endpoint API telah diuji menggunakan Postman.
+Pengujian endpoint dilakukan menggunakan Postman untuk memastikan setiap fitur dapat berjalan sesuai fungsinya.
 
 | Endpoint | Method | Status |
 |---|---|---|
@@ -184,53 +210,72 @@ Endpoint API telah diuji menggunakan Postman.
 
 ## Instalasi dan Konfigurasi
 
-### 1. Instal Node-RED
+### 1. Persiapan Node.js dan Node-RED
 
-Pastikan Node.js dan Node-RED telah terinstal.
+Pastikan Node.js dan Node-RED sudah terinstal.
 
-Jalankan Node-RED:
+Jalankan Node-RED melalui terminal:
 
 ```bash
 node-red
 ```
 
-Akses Node-RED melalui:
+Buka Node-RED melalui browser:
 
-`http://localhost:1880`
+```text
+http://localhost:1880
+```
 
-### 2. Jalankan Directus
+### 2. Menjalankan Directus dan PostgreSQL
 
-Pastikan Directus dan PostgreSQL telah berjalan.
+Pastikan Directus dan PostgreSQL sudah berjalan.
 
-Akses Directus melalui:
+Akses Directus melalui browser:
 
-`http://localhost:8055`
+```text
+http://localhost:8055
+```
 
 ### 3. Konfigurasi Environment Variables
 
-Konfigurasikan environment variables yang diperlukan:
+Konfigurasikan environment variables yang diperlukan pada Node-RED:
 
 ```env
 DIRECTUS_URL=http://localhost:8055
 DIRECTUS_TOKEN=your_directus_token
 ```
 
-Simpan token dan kredensial secara aman. Jangan mengunggah nilai token atau password asli ke repository GitHub.
+Keterangan:
+
+- `DIRECTUS_URL` digunakan untuk menghubungkan Node-RED dengan Directus.
+- `DIRECTUS_TOKEN` digunakan untuk autentikasi server saat menjalankan operasi yang membutuhkan hak akses administrator.
+
+**Catatan keamanan:**
+
+- Jangan membagikan token atau password kepada orang lain.
+- Jangan mengunggah token asli ke repository GitHub.
+- Simpan kredensial di environment variables dan jangan menuliskannya langsung di dalam kode.
 
 ### 4. Import Flow Node-RED
 
-Import konfigurasi flow Node-RED ke dalam Node-RED.
-
-Deploy flow setelah proses import selesai.
+1. Buka Node-RED.
+2. Pilih menu Import.
+3. Masukkan file flow Node-RED.
+4. Periksa konfigurasi node dan environment variables.
+5. Klik Deploy untuk menjalankan flow.
 
 ### 5. Pengujian API
 
 Gunakan Postman untuk menguji endpoint API.
 
-**Base URL:**
+Base URL:
 
-`http://localhost:1880/gesya/dashboard`
+```text
+http://localhost:1880/gesya/dashboard
+```
+
+Pastikan Node-RED dan Directus sudah berjalan sebelum melakukan pengujian.
 
 ## Author
 
-Gesya Putri
+**Gesya Putri**
