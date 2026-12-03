@@ -21,7 +21,7 @@ Melakukan autentikasi administrator menggunakan email dan password melalui Direc
 ```json
 {
   "email": "destina.admin@gmail.com",
-  "password": "123456"
+  "password": "baru123456"
 }
 ```
 
@@ -302,11 +302,48 @@ Menghapus data siswa berdasarkan ID siswa.
 
 **Deskripsi**
 
-Mengambil data pengaturan dashboard.
+Mengambil data pengaturan dashboard yang tersimpan pada Directus, meliputi informasi sekolah dan administrator.
 
 **Response**
 
-Response endpoint ini berisi data pengaturan dashboard yang tersimpan pada Directus.
+```json
+{
+  "success": true,
+  "message": "Pengaturan berhasil diambil",
+  "data": {
+    "school_name": "SMK Telkom Malang",
+    "admin_name": "Destina Amelia",
+    "nip": "0985467908172583",
+    "jabatan": "Kepala Sekolah",
+    "telepon": "081234567890",
+    "npsn": "12345678",
+    "email": "admin@smktelkommalang.sch.id",
+    "emailSekolah": "info@smktelkommalang.sch.id",
+    "teleponSekolah": "082345678901",
+    "academic_year": "2026/2027",
+    "semester": "ganjil"
+  }
+}
+```
+
+**Field Response**
+
+| Field | Tipe Data | Deskripsi |
+|---|---|---|
+| success | Boolean | Status keberhasilan request |
+| message | String | Pesan hasil request |
+| data | Object | Data pengaturan dashboard |
+| school_name | String | Nama sekolah |
+| admin_name | String | Nama administrator |
+| nip | String | Nomor Induk Pegawai |
+| jabatan | String | Jabatan administrator |
+| telepon | String | Nomor telepon administrator |
+| npsn | String | Nomor Pokok Sekolah Nasional |
+| email | String | Email administrator |
+| emailSekolah | String | Email sekolah |
+| teleponSekolah | String | Nomor telepon sekolah |
+| academic_year | String | Tahun ajaran |
+| semester | String | Semester akademik |
 
 ## 8. Update Settings
 
@@ -316,15 +353,21 @@ Response endpoint ini berisi data pengaturan dashboard yang tersimpan pada Direc
 
 **Deskripsi**
 
-Memperbarui pengaturan dashboard, seperti nama sekolah, nama administrator, email, tahun ajaran, dan semester.
+Memperbarui pengaturan dashboard, meliputi informasi sekolah, informasi administrator, tahun ajaran, dan semester.
 
 **Request Body**
 
 ```json
 {
   "school_name": "SMK Telkom Malang",
-  "admin_name": "Gesya Putri",
+  "admin_name": "Destina Amelia",
+  "nip": "0985467908172583",
+  "jabatan": "Kepala Sekolah",
+  "telepon": "081234567890",
+  "npsn": "12345678",
   "email": "admin@smktelkommalang.sch.id",
+  "emailSekolah": "info@smktelkommalang.sch.id",
+  "teleponSekolah": "082345678901",
   "academic_year": "2026/2027",
   "semester": "ganjil"
 }
@@ -339,8 +382,14 @@ Memperbarui pengaturan dashboard, seperti nama sekolah, nama administrator, emai
   "data": {
     "id": 1,
     "school_name": "SMK Telkom Malang",
-    "admin_name": "Gesya Putri",
+    "admin_name": "Destina Amelia",
+    "nip": "0985467908172583",
+    "jabatan": "Kepala Sekolah",
+    "telepon": "081234567890",
+    "npsn": "12345678",
     "email": "admin@smktelkommalang.sch.id",
+    "emailSekolah": "info@smktelkommalang.sch.id",
+    "teleponSekolah": "082345678901",
     "academic_year": "2026/2027",
     "semester": "ganjil"
   }
@@ -357,9 +406,92 @@ Memperbarui pengaturan dashboard, seperti nama sekolah, nama administrator, emai
 | id | Number | ID pengaturan |
 | school_name | String | Nama sekolah |
 | admin_name | String | Nama administrator |
+| nip | String | Nomor Induk Pegawai |
+| jabatan | String | Jabatan administrator |
+| telepon | String | Nomor telepon administrator |
+| npsn | String | Nomor Pokok Sekolah Nasional |
 | email | String | Email administrator |
+| emailSekolah | String | Email sekolah |
+| teleponSekolah | String | Nomor telepon sekolah |
 | academic_year | String | Tahun ajaran |
 | semester | String | Semester akademik |
+
+## 9. Change Password Admin
+
+**Endpoint**
+
+`PATCH /change-password`
+
+**Deskripsi**
+
+Mengubah password administrator melalui proses verifikasi password lama dan validasi password baru. Proses perubahan password dilakukan melalui Directus.
+
+**Headers**
+
+| Key | Value |
+|---|---|
+| Authorization | Bearer ACCESS_TOKEN |
+| Content-Type | application/json |
+
+**Request Body**
+
+```json
+{
+  "oldPassword": "PASSWORD_LAMA",
+  "newPassword": "PASSWORD_BARU",
+  "confirmPassword": "PASSWORD_BARU"
+}
+```
+
+**Field Request**
+
+| Field | Tipe Data | Deskripsi |
+|---|---|---|
+| oldPassword | String | Password administrator saat ini |
+| newPassword | String | Password baru yang ingin digunakan |
+| confirmPassword | String | Konfirmasi password baru |
+
+**Validasi**
+
+- Semua field password wajib diisi.
+- Password lama harus sesuai dengan akun administrator.
+- Password baru dan konfirmasi password harus sama.
+- Request harus menggunakan access token yang valid.
+
+**Response Berhasil**
+
+```json
+{
+  "success": true,
+  "message": "Password admin berhasil diperbarui"
+}
+```
+
+**Response Gagal**
+
+Contoh password lama tidak sesuai:
+
+```json
+{
+  "success": false,
+  "message": "Password lama tidak sesuai"
+}
+```
+
+Contoh token tidak valid:
+
+```json
+{
+  "errors": [
+    {
+      "message": "Token expired.",
+      "extensions": {
+        "code": "TOKEN_EXPIRED"
+      }
+    }
+  ]
+}
+```
 
 ## Status Response
 
