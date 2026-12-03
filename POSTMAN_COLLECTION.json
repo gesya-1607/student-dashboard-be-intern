@@ -33,8 +33,8 @@
                   "if (pm.response.code === 200) {",
                   "    const res = pm.response.json();",
                   "    if (res.data && res.data.access_token) {",
-                  "        pm.collectionVariables.set(\"auth_token\", res.data.access_token);",
-                  "        console.log(\"Login berhasil. Access token tersimpan.\");",
+                  "        pm.collectionVariables.set('auth_token', res.data.access_token);",
+                  "        console.log('Login berhasil. Access token tersimpan.');",
                   "    }",
                   "}"
                 ],
@@ -55,12 +55,49 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"destina.admin@gmail.com\",\n  \"password\": \"123456\"\n}"
+              "raw": "{\n  \"email\": \"destina.admin@gmail.com\",\n  \"password\": \"PASSWORD_ADMIN\"\n}"
             },
             "url": "{{base_url}}/login",
-            "description": "Autentikasi administrator melalui Directus dan menyimpan access_token secara otomatis ke variabel auth_token."
+            "description": "Autentikasi administrator melalui Directus. Access token disimpan otomatis ke variabel auth_token."
           },
           "response": []
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oldPassword\": \"PASSWORD_LAMA\",\n  \"newPassword\": \"PASSWORD_BARU\",\n  \"confirmPassword\": \"PASSWORD_BARU\"\n}"
+            },
+            "url": "{{base_url}}/change-password",
+            "description": "Mengubah password administrator setelah memverifikasi password lama dan token autentikasi."
+          },
+          "response": [
+            {
+              "name": "Successful Response",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Password admin berhasil diperbarui\"\n}"
+            }
+          ]
         }
       ]
     },
@@ -86,7 +123,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"greeting\": {\n      \"admin_name\": \"Gesya Putri\",\n      \"school_name\": \"SMK Telkom Malang\",\n      \"academic_year\": \"2026/2027\",\n      \"semester\": \"ganjil\"\n    },\n    \"stats\": {\n      \"total_students\": 7,\n      \"female_students\": 4,\n      \"male_students\": 3,\n      \"total_classes\": 4\n    },\n    \"top_students\": [\n      {\n        \"id\": 1,\n        \"nis\": \"2022001\",\n        \"name\": \"Andi Pratama\",\n        \"class\": \"XII RPL 1\",\n        \"gender\": \"male\",\n        \"status\": \"active\"\n      },\n      {\n        \"id\": 2,\n        \"nis\": \"2022002\",\n        \"name\": \"Siti Aulia\",\n        \"class\": \"XII RPL 1\",\n        \"gender\": \"female\",\n        \"status\": \"active\"\n      },\n      {\n        \"id\": 3,\n        \"nis\": \"2022005\",\n        \"name\": \"Rizky Pratama\",\n        \"class\": \"XI RPL 2\",\n        \"gender\": \"male\",\n        \"status\": \"inactive\"\n      },\n      {\n        \"id\": 4,\n        \"nis\": \"24251018\",\n        \"name\": \"Putri padang\",\n        \"class\": \"XII RPL 1\",\n        \"gender\": \"female\",\n        \"status\": \"active\"\n      },\n      {\n        \"id\": 5,\n        \"nis\": \"24251019\",\n        \"name\": \"apriia putri\",\n        \"class\": \"XII RPL 1\",\n        \"gender\": \"female\",\n        \"status\": \"active\"\n      }\n    ],\n    \"inactive_students\": [\n      {\n        \"id\": 3,\n        \"nis\": \"2022005\",\n        \"name\": \"Rizky Pratama\",\n        \"class\": \"XI RPL 2\",\n        \"gender\": \"male\",\n        \"status\": \"inactive\"\n      }\n    ]\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"greeting\": {\n      \"admin_name\": \"Destina Amelia\",\n      \"school_name\": \"SMK Telkom Malang\",\n      \"academic_year\": \"2026/2027\",\n      \"semester\": \"ganjil\"\n    },\n    \"stats\": {\n      \"total_students\": 7,\n      \"female_students\": 4,\n      \"male_students\": 3,\n      \"total_classes\": 4\n    },\n    \"top_students\": [],\n    \"inactive_students\": []\n  }\n}"
             }
           ]
         }
@@ -114,7 +151,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"total\": 7,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"date_created\": \"2026-11-23T09:09:24.769Z\",\n      \"date_updated\": null,\n      \"nis\": \"2022001\",\n      \"name\": \"\\tAndi Pratama\",\n      \"class\": \"\\tXII RPL 1\",\n      \"gender\": \"male\",\n      \"status\": \"active\"\n    }\n  ]\n}"
+              "body": "{\n  \"success\": true,\n  \"total\": 6,\n  \"data\": []\n}"
             }
           ]
         },
@@ -137,8 +174,8 @@
           "response": [
             {
               "name": "Successful Response",
-              "status": "OK",
-              "code": 200,
+              "status": "Created",
+              "code": 201,
               "_postman_previewlanguage": "json",
               "header": [
                 {
@@ -172,12 +209,6 @@
               "status": "OK",
               "code": 200,
               "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Data siswa berhasil diperbarui\",\n  \"data\": {\n    \"id\": 8,\n    \"nis\": \"TEST001\",\n    \"nama\": \"Testing Student Updated\",\n    \"kelas\": \"XII RPL 2\",\n    \"jenis_kelamin\": \"Laki-laki\",\n    \"status\": \"Aktif\"\n  }\n}"
             }
           ]
@@ -195,12 +226,6 @@
               "status": "OK",
               "code": 200,
               "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Data siswa berhasil dihapus\"\n}"
             }
           ]
@@ -223,13 +248,7 @@
               "status": "OK",
               "code": 200,
               "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"school_name\": \"SMK Telkom Malang\",\n    \"admin_name\": \"Gesya Putri\",\n    \"email\": \"admin@smktelkommalang.sch.id\",\n    \"academic_year\": \"2026/2027\",\n    \"semester\": \"ganjil\"\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Pengaturan berhasil diambil\",\n  \"data\": {\n    \"school_name\": \"SMK Telkom Malang\",\n    \"admin_name\": \"Destina Amelia\",\n    \"nip\": \"0985467908172583\",\n    \"jabatan\": \"Kepala Sekolah\",\n    \"telepon\": \"081234567890\",\n    \"npsn\": \"12345678\",\n    \"email\": \"admin@smktelkommalang.sch.id\",\n    \"emailSekolah\": \"info@smktelkommalang.sch.id\",\n    \"teleponSekolah\": \"082345678901\",\n    \"academic_year\": \"2026/2027\",\n    \"semester\": \"ganjil\"\n  }\n}"
             }
           ]
         },
@@ -245,7 +264,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"school_name\": \"SMK Telkom Malang\",\n  \"admin_name\": \"Gesya Putri\",\n  \"email\": \"admin@smktelkommalang.sch.id\",\n  \"academic_year\": \"2026/2027\",\n  \"semester\": \"ganjil\"\n}"
+              "raw": "{\n  \"school_name\": \"SMK Telkom Malang\",\n  \"admin_name\": \"Destina Amelia\",\n  \"nip\": \"0985467908172583\",\n  \"jabatan\": \"Kepala Sekolah\",\n  \"telepon\": \"081234567890\",\n  \"npsn\": \"12345678\",\n  \"email\": \"admin@smktelkommalang.sch.id\",\n  \"emailSekolah\": \"info@smktelkommalang.sch.id\",\n  \"teleponSekolah\": \"082345678901\",\n  \"academic_year\": \"2026/2027\",\n  \"semester\": \"ganjil\"\n}"
             },
             "url": "{{base_url}}/settings"
           },
@@ -255,13 +274,7 @@
               "status": "OK",
               "code": 200,
               "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Settings berhasil diperbarui\",\n  \"data\": {\n    \"id\": 1,\n    \"school_name\": \"SMK Telkom Malang\",\n    \"admin_name\": \"Gesya Putri\",\n    \"email\": \"admin@smktelkommalang.sch.id\",\n    \"academic_year\": \"2026/2027\",\n    \"semester\": \"ganjil\"\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Settings berhasil diperbarui\",\n  \"data\": {\n    \"school_name\": \"SMK Telkom Malang\",\n    \"admin_name\": \"Destina Amelia\",\n    \"nip\": \"0985467908172583\",\n    \"jabatan\": \"Kepala Sekolah\",\n    \"telepon\": \"081234567890\",\n    \"npsn\": \"12345678\",\n    \"email\": \"admin@smktelkommalang.sch.id\",\n    \"emailSekolah\": \"info@smktelkommalang.sch.id\",\n    \"teleponSekolah\": \"082345678901\",\n    \"academic_year\": \"2026/2027\",\n    \"semester\": \"ganjil\"\n  }\n}"
             }
           ]
         }
