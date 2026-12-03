@@ -1,0 +1,1323 @@
+[
+    {
+        "id": "3253ea68dcb6fdfe",
+        "type": "tab",
+        "label": "Student Dashboard API",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "24bdf9b5a154cd5d",
+        "type": "http in",
+        "z": "3253ea68dcb6fdfe",
+        "name": "Dashboard overview",
+        "url": "gesya/dashboard/overview",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 210,
+        "y": 100,
+        "wires": [
+            [
+                "d8af4ca66b7e4f68"
+            ]
+        ]
+    },
+    {
+        "id": "d8af4ca66b7e4f68",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "Set Directus Request",
+        "func": "msg.method = \"GET\";\n\nmsg.url = env.get(\"DIRECTUS_URL\") + \"/items/students\";\n\nmsg.headers = {\n    \"Authorization\": \"Bearer \" + env.get(\"DIRECTUS_TOKEN\")\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 100,
+        "wires": [
+            [
+                "8fc626177a712222"
+            ]
+        ]
+    },
+    {
+        "id": "8fc626177a712222",
+        "type": "http request",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 630,
+        "y": 100,
+        "wires": [
+            [
+                "6ad6caa11ba32d4e"
+            ]
+        ]
+    },
+    {
+        "id": "215250a8d829b5d9",
+        "type": "comment",
+        "z": "3253ea68dcb6fdfe",
+        "name": "overview",
+        "info": "",
+        "x": 200,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "bad19942ef1bbf36",
+        "type": "http in",
+        "z": "3253ea68dcb6fdfe",
+        "name": "Get Students",
+        "url": "gesya/dashboard/students",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 210,
+        "y": 260,
+        "wires": [
+            [
+                "a1953ef103708ec8"
+            ]
+        ]
+    },
+    {
+        "id": "a1953ef103708ec8",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 5",
+        "func": "msg.method = \"GET\";\n\nmsg.url = env.get(\"DIRECTUS_URL\") + \"/items/students\";\n\nmsg.headers = {\n    \"Authorization\": \"Bearer \" + env.get(\"DIRECTUS_TOKEN\")\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 260,
+        "wires": [
+            [
+                "61a62cf3f34e4114"
+            ]
+        ]
+    },
+    {
+        "id": "61a62cf3f34e4114",
+        "type": "http request",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 550,
+        "y": 260,
+        "wires": [
+            [
+                "e5e16bc8708e88fc",
+                "d831d0176b34a3a7"
+            ]
+        ]
+    },
+    {
+        "id": "e5e16bc8708e88fc",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "Students Data",
+        "func": "const students = msg.payload.data || [];\n\nmsg.payload = {\n    success: true,\n    total: students.length,\n    data: students\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 260,
+        "wires": [
+            [
+                "0e2a7783eda83926",
+                "9a8a3d5a3114a1c9"
+            ]
+        ]
+    },
+    {
+        "id": "9a8a3d5a3114a1c9",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 920,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "0e2a7783eda83926",
+        "type": "http response",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 910,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "46d28fb515c5a6bd",
+        "type": "comment",
+        "z": "3253ea68dcb6fdfe",
+        "name": "student",
+        "info": "",
+        "x": 170,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "d831d0176b34a3a7",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "b6e938f3cd93d668",
+        "type": "http in",
+        "z": "3253ea68dcb6fdfe",
+        "name": "Create Student",
+        "url": "/gesya/dashboard/students",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 220,
+        "y": 380,
+        "wires": [
+            [
+                "0d442846d3ea77df"
+            ]
+        ]
+    },
+    {
+        "id": "0d442846d3ea77df",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "Create Student Logic",
+        "func": "// VALIDASI DATA STUDENT\nconst body = msg.payload;\n\nif (!body.nis || !body.name || !body.class || !body.gender || !body.status) {\n    msg.statusCode = 400;\n\n    msg.payload = {\n        success: false,\n        message: \"Semua field wajib diisi\"\n    };\n\n    return msg;\n}\n\n// MAPPING DATA KE DIRECTUS\nmsg.payload = {\n    nis: body.nis,\n    name: body.name,\n    class: body.class,\n    gender: body.gender,\n    status: body.status\n};\n\n// REQUEST DIRECTUS\nmsg.method = \"POST\";\n\nmsg.url = env.get(\"DIRECTUS_URL\") + \"/items/students\";\n\nmsg.headers = {\n    \"Authorization\": \"Bearer \" + env.get(\"DIRECTUS_TOKEN\"),\n    \"Content-Type\": \"application/json\"\n};\n\n// DEBUG REQUEST\nnode.warn(\"URL REQUEST: \" + msg.url);\nnode.warn(\"METHOD REQUEST: \" + msg.method);\nnode.warn(\"PAYLOAD REQUEST: \" + JSON.stringify(msg.payload));\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 380,
+        "wires": [
+            [
+                "2d9d0ba87b949857"
+            ]
+        ]
+    },
+    {
+        "id": "2d9d0ba87b949857",
+        "type": "http request",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 630,
+        "y": 380,
+        "wires": [
+            [
+                "8542fc62b8d59734"
+            ]
+        ]
+    },
+    {
+        "id": "8542fc62b8d59734",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "Create Student Response",
+        "func": "// RESPONSE CREATE STUDENT\n\nconst data = msg.payload.data;\n\n// Jika data berhasil dibuat\nif (data) {\n    msg.statusCode = 201;\n\n    msg.payload = {\n        success: true,\n        message: \"Data siswa berhasil ditambahkan\",\n        data: {\n            id: data.id,\n            nis: data.nis,\n            nama: data.name,\n            kelas: data.class,\n            jenis_kelamin: data.gender === \"male\" ? \"Laki-laki\" :\n                data.gender === \"female\" ? \"Perempuan\" : data.gender,\n            status: data.status === \"active\" ? \"Aktif\" :\n                data.status === \"inactive\" ? \"Tidak Aktif\" : data.status\n        }\n    };\n} else {\n    msg.statusCode = msg.statusCode || 400;\n\n    msg.payload = {\n        success: false,\n        message: \"Gagal menambahkan data siswa\",\n        errors: msg.payload\n    };\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 830,
+        "y": 380,
+        "wires": [
+            [
+                "9214e08d5deaaa41",
+                "2142ee62512a23bc"
+            ]
+        ]
+    },
+    {
+        "id": "9214e08d5deaaa41",
+        "type": "http response",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 1010,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "6849fcde7213054c",
+        "type": "http in",
+        "z": "3253ea68dcb6fdfe",
+        "name": "Update Student",
+        "url": "/gesya/dashboard/students/:id",
+        "method": "patch",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 220,
+        "y": 480,
+        "wires": [
+            [
+                "656a2d23ed7c97ac"
+            ]
+        ]
+    },
+    {
+        "id": "656a2d23ed7c97ac",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 6",
+        "func": "// UPDATE STUDENT - PATCH\n\nconst body = msg.payload;\nconst id = msg.req.params.id;\n\n// VALIDASI ID\nif (!id) {\n    msg.statusCode = 400;\n    msg.payload = {\n        success: false,\n        message: \"ID siswa wajib diisi\"\n    };\n    return msg;\n}\n\n// MAPPING DATA\nconst data = {};\n\n// Hanya field yang dikirim yang akan diupdate\nif (body.nis !== undefined) {\n    data.nis = body.nis;\n}\n\nif (body.name !== undefined) {\n    data.name = body.name;\n}\n\nif (body.class !== undefined) {\n    data.class = body.class;\n}\n\nif (body.gender !== undefined) {\n    data.gender = body.gender;\n}\n\nif (body.status !== undefined) {\n    data.status = body.status;\n}\n\n// KONFIGURASI REQUEST DIRECTUS\nmsg.method = \"PATCH\";\n\nmsg.url = env.get(\"DIRECTUS_URL\") + \"/items/students/\" + id;\n\nmsg.headers = {\n    \"Authorization\": \"Bearer \" + env.get(\"DIRECTUS_TOKEN\"),\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = data;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 480,
+        "wires": [
+            [
+                "8a8b16b41e081b43"
+            ]
+        ]
+    },
+    {
+        "id": "2142ee62512a23bc",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "8a8b16b41e081b43",
+        "type": "http request",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 530,
+        "y": 480,
+        "wires": [
+            [
+                "f3facaa2c602c575"
+            ]
+        ]
+    },
+    {
+        "id": "f3facaa2c602c575",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 7",
+        "func": "// RESPONSE UPDATE STUDENT\n\nconst data = msg.payload.data;\n\nif (data) {\n    msg.statusCode = 200;\n\n    msg.payload = {\n        success: true,\n        message: \"Data siswa berhasil diperbarui\",\n        data: {\n            id: data.id,\n            nis: data.nis,\n            nama: data.name,\n            kelas: data.class,\n            jenis_kelamin: data.gender === \"male\" ? \"Laki-laki\" :\n                           data.gender === \"female\" ? \"Perempuan\" : data.gender,\n            status: data.status === \"active\" ? \"Aktif\" :\n                    data.status === \"inactive\" ? \"Tidak Aktif\" : data.status\n        }\n    };\n\n} else {\n    msg.statusCode = msg.statusCode || 400;\n\n    msg.payload = {\n        success: false,\n        message: \"Gagal memperbarui data siswa\",\n        errors: msg.payload\n    };\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 480,
+        "wires": [
+            [
+                "c106240f23d7beb6",
+                "8a89968e3b8ee9c7"
+            ]
+        ]
+    },
+    {
+        "id": "c106240f23d7beb6",
+        "type": "http response",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 810,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "8a89968e3b8ee9c7",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 10",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "7440ebb8eff390ba",
+        "type": "http in",
+        "z": "3253ea68dcb6fdfe",
+        "name": "Delete Student",
+        "url": "/gesya/dashboard/students/:id",
+        "method": "delete",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 220,
+        "y": 580,
+        "wires": [
+            [
+                "5b4c6800caf7b13c"
+            ]
+        ]
+    },
+    {
+        "id": "5b4c6800caf7b13c",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 8",
+        "func": "// DELETE STUDENT LOGIC\n\nconst id = msg.req.params.id;\n\n// VALIDASI ID\nif (!id) {\n    msg.statusCode = 400;\n\n    msg.payload = {\n        success: false,\n        message: \"ID siswa wajib diisi\"\n    };\n\n    return msg;\n}\n\n// REQUEST DIRECTUS\nmsg.method = \"DELETE\";\n\nmsg.url = env.get(\"DIRECTUS_URL\") + \"/items/students/\" + id;\n\nmsg.headers = {\n    \"Authorization\": \"Bearer \" + env.get(\"DIRECTUS_TOKEN\")\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 580,
+        "wires": [
+            [
+                "513521e4a3594945"
+            ]
+        ]
+    },
+    {
+        "id": "513521e4a3594945",
+        "type": "http request",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 530,
+        "y": 580,
+        "wires": [
+            [
+                "c85f3f565af89964"
+            ]
+        ]
+    },
+    {
+        "id": "c85f3f565af89964",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 9",
+        "func": "// RESPONSE DELETE STUDENT\n\nif (msg.statusCode >= 200 && msg.statusCode < 300) {\n    msg.statusCode = 200;\n\n    msg.payload = {\n        success: true,\n        message: \"Data siswa berhasil dihapus\"\n    };\n\n} else {\n    msg.statusCode = msg.statusCode || 400;\n\n    msg.payload = {\n        success: false,\n        message: \"Gagal menghapus data siswa\",\n        errors: msg.payload\n    };\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 580,
+        "wires": [
+            [
+                "1751b13455cca4cc",
+                "8919ffdbca9b29b2"
+            ]
+        ]
+    },
+    {
+        "id": "1751b13455cca4cc",
+        "type": "http response",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 810,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "8919ffdbca9b29b2",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 11",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "7fd0701740b66bbc",
+        "type": "comment",
+        "z": "3253ea68dcb6fdfe",
+        "name": "setting",
+        "info": "",
+        "x": 170,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "758fa83ef5a6b837",
+        "type": "http in",
+        "z": "3253ea68dcb6fdfe",
+        "name": "Get Settings",
+        "url": "/gesya/dashboard/settings",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 210,
+        "y": 740,
+        "wires": [
+            [
+                "dd24f241b435b421"
+            ]
+        ]
+    },
+    {
+        "id": "dd24f241b435b421",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 10",
+        "func": "msg.method = \"GET\";\n\nmsg.url = env.get(\"DIRECTUS_URL\") + \"/items/app_settings\";\n\nmsg.headers = {\n    \"Authorization\": \"Bearer \" + env.get(\"DIRECTUS_TOKEN\")\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 740,
+        "wires": [
+            [
+                "482e7a9f7fa0efe4"
+            ]
+        ]
+    },
+    {
+        "id": "482e7a9f7fa0efe4",
+        "type": "http request",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 530,
+        "y": 740,
+        "wires": [
+            [
+                "1938531461b3c56c"
+            ]
+        ]
+    },
+    {
+        "id": "1938531461b3c56c",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 11",
+        "func": "const settings = Array.isArray(msg.payload?.data)\n    ? msg.payload.data[0]\n    : msg.payload?.data;\n\nif (!settings) {\n    msg.statusCode = 404;\n    msg.payload = {\n        success: false,\n        message: \"Data App Settings tidak ditemukan\"\n    };\n    return msg;\n}\n\nmsg.appSettings = {\n    school_name: settings.school_name,\n    admin_name: settings.admin_name,\n    nip: settings.nip,\n    jabatan: settings.jabatan,\n    telepon: settings.telepon,\n    npsn: settings.npsn,\n    email: settings.email,\n    emailSekolah: settings.emailSekolah,\n    teleponSekolah: settings.teleponSekolah,\n    academic_year: settings.academic_year,\n    semester: settings.semester\n};\n\nmsg.payload = {\n    success: true,\n    message: \"Pengaturan berhasil diambil\",\n    data: msg.appSettings\n};\n\nmsg.statusCode = 200;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 710,
+        "y": 740,
+        "wires": [
+            [
+                "9cf6d8bfb4e17bfe",
+                "197665c0917dd204"
+            ]
+        ]
+    },
+    {
+        "id": "9cf6d8bfb4e17bfe",
+        "type": "http response",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 850,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "197665c0917dd204",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 12",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "d2c70d8fa465be6e",
+        "type": "http in",
+        "z": "3253ea68dcb6fdfe",
+        "name": "Update Settings",
+        "url": "/gesya/dashboard/settings",
+        "method": "patch",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 200,
+        "y": 840,
+        "wires": [
+            [
+                "59f55969f50baf4a"
+            ]
+        ]
+    },
+    {
+        "id": "59f55969f50baf4a",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 12",
+        "func": "// UPDATE SETTINGS LOGIC\n\nconst body = msg.payload;\n\n// MAPPING DATA SETTINGS\nconst data = {};\n\nif (body.school_name !== undefined) {\n    data.school_name = body.school_name;\n}\n\nif (body.admin_name !== undefined) {\n    data.admin_name = body.admin_name;\n}\n\nif (body.nip !== undefined) {\n    data.nip = body.nip;\n}\n\nif (body.jabatan !== undefined) {\n    data.jabatan = body.jabatan;\n}\n\nif (body.telepon !== undefined) {\n    data.telepon = body.telepon;\n}\n\nif (body.npsn !== undefined) {\n    data.npsn = body.npsn;\n}\n\nif (body.email !== undefined) {\n    data.email = body.email;\n}\n\nif (body.emailSekolah !== undefined) {\n    data.emailSekolah = body.emailSekolah;\n}\n\nif (body.teleponSekolah !== undefined) {\n    data.teleponSekolah = body.teleponSekolah;\n}\n\nif (body.academic_year !== undefined) {\n    data.academic_year = body.academic_year;\n}\n\nif (body.semester !== undefined) {\n    data.semester = body.semester;\n}\n\n// REQUEST DIRECTUS\nmsg.method = \"PATCH\";\n\nmsg.url = env.get(\"DIRECTUS_URL\") + \"/items/app_settings\";\n\nmsg.headers = {\n    \"Authorization\": \"Bearer \" + env.get(\"DIRECTUS_TOKEN\"),\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = data;\n\n// DEBUG REQUEST\nnode.warn(\"URL REQUEST: \" + msg.url);\nnode.warn(\"METHOD REQUEST: \" + msg.method);\nnode.warn(\"PAYLOAD REQUEST: \" + JSON.stringify(msg.payload));\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 840,
+        "wires": [
+            [
+                "29b18e48d1254288"
+            ]
+        ]
+    },
+    {
+        "id": "29b18e48d1254288",
+        "type": "http request",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 530,
+        "y": 840,
+        "wires": [
+            [
+                "6f89e2d659fa4789"
+            ]
+        ]
+    },
+    {
+        "id": "6f89e2d659fa4789",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 13",
+        "func": "// RESPONSE UPDATE SETTINGS\n\nconst data = msg.payload?.data;\n\nif (data) {\n    msg.statusCode = 200;\n\n    msg.payload = {\n        success: true,\n        message: \"Pengaturan berhasil diperbarui\",\n        data: {\n            id: data.id,\n            school_name: data.school_name,\n            admin_name: data.admin_name,\n            nip: data.nip,\n            jabatan: data.jabatan,\n            telepon: data.telepon,\n            npsn: data.npsn,\n            email: data.email,\n            emailSekolah: data.emailSekolah,\n            teleponSekolah: data.teleponSekolah,\n            academic_year: data.academic_year,\n            semester: data.semester\n        }\n    };\n\n} else {\n    msg.statusCode = msg.statusCode || 400;\n\n    msg.payload = {\n        success: false,\n        message: \"Gagal memperbarui pengaturan\",\n        errors: msg.payload\n    };\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 840,
+        "wires": [
+            [
+                "d0a2f8b13a42dcfc",
+                "bc03430f65c00f20"
+            ]
+        ]
+    },
+    {
+        "id": "d0a2f8b13a42dcfc",
+        "type": "http response",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 830,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "bc03430f65c00f20",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 13",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "d7354b900e4f1ed4",
+        "type": "comment",
+        "z": "3253ea68dcb6fdfe",
+        "name": "AUTHENTICATION.",
+        "info": "",
+        "x": 210,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "d787e3c342ed2066",
+        "type": "http in",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "url": "/gesya/dashboard/login",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 260,
+        "y": 1000,
+        "wires": [
+            [
+                "3a9e34b0f4010e1e"
+            ]
+        ]
+    },
+    {
+        "id": "3a9e34b0f4010e1e",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "Login Request",
+        "func": "const email = msg.payload?.email;\nconst password = msg.payload?.password;\n\n// Validasi input\nif (!email || !password) {\n    msg.statusCode = 400;\n    msg.payload = {\n        success: false,\n        message: \"Email dan password wajib diisi\"\n    };\n    return [null, msg];\n}\n\n// REQUEST DIRECTUS\nmsg.method = \"POST\";\n\nmsg.url = env.get(\"DIRECTUS_URL\") + \"/auth/login\";\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {\n    email: email,\n    password: password,\n    mode: \"json\"\n};\n\nreturn [msg, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 1000,
+        "wires": [
+            [
+                "4e75ce869746e139"
+            ]
+        ]
+    },
+    {
+        "id": "4e75ce869746e139",
+        "type": "http request",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 650,
+        "y": 1000,
+        "wires": [
+            [
+                "79077bb7f1f4c3ba"
+            ]
+        ]
+    },
+    {
+        "id": "79077bb7f1f4c3ba",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 15",
+        "func": "const result = msg.payload;\n\n// Jika autentikasi gagal\nif (msg.statusCode >= 400 || !result?.data?.access_token) {\n    msg.statusCode = 401;\n    msg.payload = {\n        success: false,\n        message: \"Email atau password salah\"\n    };\n\n    return msg;\n}\n\n// Jika autentikasi berhasil\nmsg.statusCode = 200;\nmsg.payload = {\n    success: true,\n    message: \"Login berhasil\",\n    data: {\n        access_token: result.data.access_token,\n        expires: result.data.expires\n    }\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 1000,
+        "wires": [
+            [
+                "ca69f9ab8d191270",
+                "17cf45a9148b3b13"
+            ]
+        ]
+    },
+    {
+        "id": "ca69f9ab8d191270",
+        "type": "http response",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 970,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "17cf45a9148b3b13",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 18",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 960,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "6ad6caa11ba32d4e",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 14",
+        "func": "msg.students = msg.payload.data || [];\n\nnode.warn(\"JUMLAH SISWA: \" + msg.students.length);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 100,
+        "wires": [
+            [
+                "af842855100c7a09"
+            ]
+        ]
+    },
+    {
+        "id": "af842855100c7a09",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 16",
+        "func": "msg.method = \"GET\";\n\nmsg.url = env.get(\"DIRECTUS_URL\") + \"/items/app_settings\";\n\nmsg.headers = {\n    \"Authorization\": \"Bearer \" + env.get(\"DIRECTUS_TOKEN\")\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 100,
+        "wires": [
+            [
+                "7c3710767dbddd9f"
+            ]
+        ]
+    },
+    {
+        "id": "7c3710767dbddd9f",
+        "type": "http request",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1130,
+        "y": 100,
+        "wires": [
+            [
+                "20fd7e47af073785"
+            ]
+        ]
+    },
+    {
+        "id": "20fd7e47af073785",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 17",
+        "func": "\nconst students = msg.students || [];\n\nconst response = msg.payload;\n\nconst settings = Array.isArray(response?.data)\n    ? response.data[0]\n    : response?.data;\n\nnode.warn(\"HASIL APP SETTINGS: \" + JSON.stringify(response));\n\n// VALIDASI DATA SETTINGS\nif (!settings) {\n    msg.statusCode = 500;\n    msg.payload = {\n        success: false,\n        message: \"Data App Settings tidak ditemukan\"\n    };\n    return msg;\n}\n\n// MEMBERSIHKAN DATA SISWA\nstudents.forEach(student => {\n    student.name = String(student.name || \"\").trim();\n    student.class = String(student.class || \"\").trim();\n});\n\n// STATISTIK SISWA\nconst totalStudents = students.length;\n\nconst femaleStudents = students.filter(student =>\n    [\"female\", \"perempuan\"].includes(\n        String(student.gender).trim().toLowerCase()\n    )\n).length;\n\nconst maleStudents = students.filter(student =>\n    [\"male\", \"laki-laki\"].includes(\n        String(student.gender).trim().toLowerCase()\n    )\n).length;\n\n// TOTAL KELAS UNIK\nconst totalClasses = new Set(\n    students\n        .map(student => student.class)\n        .filter(Boolean)\n).size;\n\n// 5 SISWA PERTAMA\nconst topStudents = students.slice(0, 5);\n\n// DAFTAR SISWA TIDAK AKTIF\nconst inactiveStudents = students.filter(student =>\n    [\"inactive\", \"tidak aktif\"].includes(\n        String(student.status).trim().toLowerCase()\n    )\n);\n\n// RESPONSE DASHBOARD\nmsg.statusCode = 200;\n\nmsg.payload = {\n    success: true,\n    data: {\n        greeting: {\n            admin_name: settings.admin_name,\n            school_name: settings.school_name,\n            academic_year: settings.academic_year,\n            semester: settings.semester\n        },\n        stats: {\n            total_students: totalStudents,\n            female_students: femaleStudents,\n            male_students: maleStudents,\n            total_classes: totalClasses\n        },\n        top_students: topStudents,\n        inactive_students: inactiveStudents\n    }\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1290,
+        "y": 100,
+        "wires": [
+            [
+                "8255eddb2267a97b",
+                "32603a4378c6c5d4"
+            ]
+        ]
+    },
+    {
+        "id": "8255eddb2267a97b",
+        "type": "http response",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 1430,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "32603a4378c6c5d4",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1440,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "ab4b77b831715f63",
+        "type": "http in",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "url": "/gesya/dashboard/change-password",
+        "method": "patch",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 230,
+        "y": 1180,
+        "wires": [
+            [
+                "6d358d7b82eca0e0"
+            ]
+        ]
+    },
+    {
+        "id": "6d358d7b82eca0e0",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 18",
+        "func": "// CHANGE PASSWORD LOGIC\n\nconst body = msg.payload;\n\n// VALIDASI INPUT\nif (!body.oldPassword || !body.newPassword || !body.confirmPassword) {\n    msg.statusCode = 400;\n    msg.payload = {\n        success: false,\n        message: \"Semua field password wajib diisi\"\n    };\n    return [null, msg];\n}\n\n// VALIDASI PASSWORD BARU\nif (body.newPassword !== body.confirmPassword) {\n    msg.statusCode = 400;\n    msg.payload = {\n        success: false,\n        message: \"Konfirmasi password baru tidak cocok\"\n    };\n    return [null, msg];\n}\n\n// VALIDASI TOKEN ADMIN\nconst authorization = msg.req.headers.authorization;\n\nif (!authorization || !authorization.startsWith(\"Bearer \")) {\n    msg.statusCode = 401;\n    msg.payload = {\n        success: false,\n        message: \"Token autentikasi tidak ditemukan\"\n    };\n    return [null, msg];\n}\n\n// SIMPAN DATA SEMENTARA\nmsg.changePassword = {\n    oldPassword: body.oldPassword,\n    newPassword: body.newPassword,\n    authorization: authorization\n};\n\n// AMBIL IDENTITAS ADMIN DARI DIRECTUS\nmsg.method = \"GET\";\nmsg.url = env.get(\"DIRECTUS_URL\") + \"/users/me?fields=id,email\";\n\nmsg.headers = {\n    \"Authorization\": authorization,\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {};\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 1180,
+        "wires": [
+            [
+                "ed7eb799bfb7ec64"
+            ],
+            [
+                "9ad665365554741d",
+                "4c6c3ecc27ddcb1b"
+            ]
+        ]
+    },
+    {
+        "id": "ed7eb799bfb7ec64",
+        "type": "http request",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 650,
+        "y": 1180,
+        "wires": [
+            [
+                "58d31fa06b3ccc48"
+            ]
+        ]
+    },
+    {
+        "id": "58d31fa06b3ccc48",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 19",
+        "func": "// VERIFY OLD PASSWORD\n\nconst admin = msg.payload?.data;\n\n// SIMPAN DATA ADMIN\nmsg.admin = admin;\n\n// AMBIL PASSWORD LAMA\nconst oldPassword = msg.changePassword?.oldPassword;\n\n// VALIDASI IDENTITAS ADMIN\nif (!admin?.email || !oldPassword) {\n    msg.statusCode = 401;\n    msg.payload = {\n        success: false,\n        message: \"Identitas admin tidak ditemukan\"\n    };\n    return [null, msg];\n}\n\n// REQUEST VERIFIKASI PASSWORD LAMA\nmsg.method = \"POST\";\n\nmsg.url = env.get(\"DIRECTUS_URL\") + \"/auth/login\";\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {\n    email: admin.email,\n    password: oldPassword,\n    mode: \"json\"\n};\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 1180,
+        "wires": [
+            [
+                "4df3ecaedbbfc171"
+            ],
+            [
+                "3e10a3035d1a88d2",
+                "8502743289aec1de"
+            ]
+        ]
+    },
+    {
+        "id": "4df3ecaedbbfc171",
+        "type": "http request",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1010,
+        "y": 1160,
+        "wires": [
+            [
+                "fc3fcec690392633"
+            ]
+        ]
+    },
+    {
+        "id": "fc3fcec690392633",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 20",
+        "func": "// CHECK OLD PASSWORD\n\nconst result = msg.payload;\n\nif (\n    msg.statusCode >= 400 ||\n    !result?.data?.access_token\n) {\n    msg.statusCode = 401;\n    msg.payload = {\n        success: false,\n        message: \"Password lama tidak sesuai\"\n    };\n\n    return [null, msg];\n}\n\n// PASSWORD LAMA BENAR\nmsg.verified = true;\nmsg.verifiedToken = result.data.access_token;\n\n// HAPUS PASSWORD LAMA DARI DATA SEMENTARA\ndelete msg.changePassword.oldPassword;\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1170,
+        "y": 1160,
+        "wires": [
+            [
+                "022b3db6d08dc085"
+            ],
+            [
+                "2ed7276f07e1028c",
+                "3eb8e6b9c9aa237e"
+            ]
+        ]
+    },
+    {
+        "id": "022b3db6d08dc085",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 21",
+        "func": "// UPDATE PASSWORD AKUN DESTINA\n\nconst newPassword = msg.changePassword?.newPassword;\nconst adminId = msg.admin?.id;\nconst adminToken = env.get(\"DIRECTUS_TOKEN\");\n\nif (!msg.verified || !adminId || !newPassword || !adminToken) {\n    msg.statusCode = 400;\n    msg.payload = {\n        success: false,\n        message: \"Data penggantian password tidak lengkap\"\n    };\n    return msg;\n}\n\nmsg.method = \"PATCH\";\nmsg.url = env.get(\"DIRECTUS_URL\") + \"/users/\" + adminId;\n\nmsg.headers = {\n    \"Authorization\": \"Bearer \" + adminToken,\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {\n    password: newPassword\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1350,
+        "y": 1120,
+        "wires": [
+            [
+                "51eedd25c29dd58e"
+            ]
+        ]
+    },
+    {
+        "id": "2ed7276f07e1028c",
+        "type": "http response",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 1410,
+        "y": 1200,
+        "wires": []
+    },
+    {
+        "id": "3eb8e6b9c9aa237e",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 19",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1420,
+        "y": 1240,
+        "wires": []
+    },
+    {
+        "id": "51eedd25c29dd58e",
+        "type": "http request",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1510,
+        "y": 1120,
+        "wires": [
+            [
+                "248eba72109ebb1a",
+                "2806b91e606ca819"
+            ]
+        ]
+    },
+    {
+        "id": "248eba72109ebb1a",
+        "type": "function",
+        "z": "3253ea68dcb6fdfe",
+        "name": "function 22",
+        "func": "// CHANGE PASSWORD RESPONSE\n\nconst errors = msg.payload?.errors;\n\nif (\n    !errors &&\n    msg.statusCode >= 200 &&\n    msg.statusCode < 300\n) {\n    msg.statusCode = 200;\n    msg.payload = {\n        success: true,\n        message: \"Password admin berhasil diperbarui\"\n    };\n} else {\n    msg.statusCode = msg.statusCode >= 400\n        ? msg.statusCode\n        : 400;\n\n    msg.payload = {\n        success: false,\n        message: \"Gagal memperbarui password admin\"\n    };\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1670,
+        "y": 1120,
+        "wires": [
+            [
+                "8f9273f8440cdd79"
+            ]
+        ]
+    },
+    {
+        "id": "8f9273f8440cdd79",
+        "type": "http response",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 1810,
+        "y": 1120,
+        "wires": []
+    },
+    {
+        "id": "2806b91e606ca819",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 20",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1660,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "3e10a3035d1a88d2",
+        "type": "http response",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 990,
+        "y": 1220,
+        "wires": []
+    },
+    {
+        "id": "8502743289aec1de",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 21",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1000,
+        "y": 1260,
+        "wires": []
+    },
+    {
+        "id": "9ad665365554741d",
+        "type": "http response",
+        "z": "3253ea68dcb6fdfe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 630,
+        "y": 1220,
+        "wires": []
+    },
+    {
+        "id": "4c6c3ecc27ddcb1b",
+        "type": "debug",
+        "z": "3253ea68dcb6fdfe",
+        "name": "debug 22",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 1260,
+        "wires": []
+    }
+]
